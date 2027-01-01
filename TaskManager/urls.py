@@ -16,7 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from tasks.views import ProjectListCreateView,projectRetreiveUpdateDeleteView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("listcreate/",ProjectListCreateView.as_view()),
+    path("detial/<int:pk>",projectRetreiveUpdateDeleteView.as_view()),
+    path("delete/<int:pk>",projectRetreiveUpdateDeleteView.as_view()),
+    path("update/<int:pk>",projectRetreiveUpdateDeleteView.as_view())
 ]
